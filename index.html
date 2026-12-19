@@ -25,15 +25,16 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
 body::after{content:"";position:fixed;top:-260px;left:50%;transform:translateX(-50%);width:1000px;height:650px;background:radial-gradient(ellipse,rgba(190,20,20,.19),rgba(90,0,0,.07) 42%,transparent 72%);pointer-events:none;z-index:-1}
 a{color:var(--red-bright);text-decoration:none;transition:color .2s}
 a:hover{color:#fff}
+code{font-family:var(--font-mono);font-size:.86em;color:#ff8a8a;background:rgba(255,55,55,.08);padding:1px 5px;border-radius:4px}
 .navbar{position:sticky;top:0;z-index:100;background:rgba(7,7,7,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
 .nav-inner{max-width:1220px;margin:0 auto;padding:0 26px;height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.12rem;letter-spacing:.16em;color:var(--text);cursor:pointer}
 .brand svg{width:36px;height:36px;filter:drop-shadow(0 0 12px rgba(255,40,40,.5))}
-.nav-links{display:flex;align-items:center;gap:5px}
-.nav-btn{background:transparent;border:1px solid transparent;color:var(--text-muted);font-family:inherit;font-size:.86rem;font-weight:600;padding:9px 13px;border-radius:9px;cursor:pointer;transition:all .2s}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-btn{background:transparent;border:1px solid transparent;color:var(--text-muted);font-family:inherit;font-size:.84rem;font-weight:600;padding:8px 11px;border-radius:9px;cursor:pointer;transition:all .2s;white-space:nowrap}
 .nav-btn:hover{color:#fff;background:rgba(255,40,40,.08)}
 .nav-btn.active{color:#fff;background:rgba(220,25,25,.13);border-color:var(--border-strong)}
-.nav-cta{background:var(--red);color:#fff;font-weight:800;font-size:.83rem;letter-spacing:.04em;padding:10px 16px;border-radius:9px;border:1px solid #ff5555;box-shadow:0 0 22px rgba(237,37,37,.2);display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.nav-cta{background:var(--red);color:#fff;font-weight:800;font-size:.82rem;letter-spacing:.04em;padding:10px 15px;border-radius:9px;border:1px solid #ff5555;box-shadow:0 0 22px rgba(237,37,37,.2);display:inline-flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap}
 .nav-cta:hover{background:#ff3838;color:#fff;box-shadow:0 0 28px rgba(237,37,37,.38)}
 .hamburger{display:none;background:#111;border:1px solid var(--border-strong);color:#fff;padding:8px 11px;border-radius:9px;cursor:pointer;font-size:1.2rem}
 .container{max-width:1220px;margin:0 auto;padding:0 26px}
@@ -56,9 +57,9 @@ h1{font-size:clamp(2.65rem,6vw,5.15rem);font-weight:900;letter-spacing:-.065em;l
 .btn-primary:hover{transform:translateY(-2px);background:#ff3939;box-shadow:0 12px 32px rgba(237,37,37,.35);color:#fff}
 .btn-secondary{background:#111;color:var(--text);border-color:#393939}
 .btn-secondary:hover{background:#1b1111;border-color:var(--red);color:#fff}
-.section-header{text-align:left;margin:8px 0 30px;border-left:3px solid var(--red);padding-left:17px}
+.section-header{text-align:left;margin:8px 0 28px;border-left:3px solid var(--red);padding-left:17px}
 .section-header h2{font-size:clamp(1.55rem,3vw,2.1rem);font-weight:900;letter-spacing:-.035em;text-transform:uppercase;margin-bottom:5px}
-.section-header p{color:var(--text-muted);max-width:700px}
+.section-header p{color:var(--text-muted);max-width:740px}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:17px;margin-bottom:42px}
 .card{position:relative;background:linear-gradient(145deg,rgba(23,23,23,.97),rgba(12,12,12,.97));border:1px solid #292929;border-radius:13px;padding:25px;transition:border-color .25s,transform .25s,box-shadow .25s;overflow:hidden}
 .card::before{content:"";position:absolute;top:0;left:0;width:44px;height:2px;background:var(--red);box-shadow:0 0 12px rgba(255,40,40,.55)}
@@ -68,6 +69,44 @@ h1{font-size:clamp(2.65rem,6vw,5.15rem);font-weight:900;letter-spacing:-.065em;l
 .card p{color:var(--text-muted);font-size:.9rem;margin-bottom:14px}
 .feature-list{list-style:none;display:grid;gap:7px;font-size:.86rem;color:#b4b4b9}
 .feature-list li::before{content:"// ";color:var(--red-bright);font-family:var(--font-mono);font-weight:700}
+
+/* Membership & Pricing */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-bottom:48px;align-items:stretch}
+.tier-card{position:relative;display:flex;flex-direction:column;background:linear-gradient(155deg,rgba(22,22,22,.98),rgba(10,10,10,.99));border:1px solid #2e2e2e;border-radius:16px;padding:32px;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.tier-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red-dark),var(--red-bright))}
+.tier-card:hover{transform:translateY(-5px);border-color:rgba(255,65,65,.62);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.tier-card.ultimate{background:linear-gradient(160deg,rgba(44,10,10,.98),rgba(16,9,9,.99) 55%,rgba(10,10,10,.99));border:1px solid rgba(255,68,68,.55);box-shadow:0 0 42px rgba(237,37,37,.16)}
+.tier-card.ultimate::before{height:4px;background:linear-gradient(90deg,#ff6b6b,var(--red-bright),#990f0f);box-shadow:0 0 18px rgba(255,55,55,.75)}
+.tier-badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:5px 11px;border-radius:5px;font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.05);color:#d4d4d8;border:1px solid #383838;margin-bottom:16px}
+.tier-card.ultimate .tier-badge{background:rgba(237,37,37,.18);color:#ff8f8f;border-color:rgba(255,75,75,.55)}
+.tier-name{font-size:1.45rem;font-weight:900;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
+.tier-price{display:flex;align-items:baseline;gap:8px;margin:10px 0 14px}
+.tier-amount{font-size:2.55rem;font-weight:900;letter-spacing:-.04em;color:#fff}
+.tier-card.ultimate .tier-amount{background:linear-gradient(90deg,#fff,#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.tier-period{font-size:.88rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.tier-desc{color:var(--text-muted);font-size:.92rem;margin-bottom:20px}
+.tier-features{list-style:none;display:grid;gap:10px;font-size:.9rem;color:#d4d4d8;margin-bottom:22px}
+.tier-features li{display:flex;align-items:flex-start;gap:9px}
+.tier-features li::before{content:"▸";color:var(--red-bright);font-weight:800;line-height:1.45}
+.cmd-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+.cmd-pill{font-family:var(--font-mono);font-size:.76rem;font-weight:600;color:#ff9696;background:rgba(237,37,37,.1);border:1px solid rgba(255,70,70,.28);padding:4px 9px;border-radius:6px}
+.tier-cta{margin-top:auto;width:100%}
+
+.kofi-banner{position:relative;background:linear-gradient(145deg,rgba(26,12,12,.97),rgba(12,12,12,.98));border:1px solid var(--border-strong);border-radius:15px;padding:30px;margin-bottom:44px}
+.kofi-banner::before{content:"";position:absolute;top:0;left:0;width:96px;height:3px;background:var(--red);box-shadow:0 0 16px rgba(255,40,40,.65)}
+.kofi-banner-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.kofi-banner h3{font-size:1.25rem;font-weight:900;text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:10px}
+.kofi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.kofi-point{background:rgba(9,9,9,.85);border:1px solid #2a2a2a;border-radius:10px;padding:16px;font-size:.88rem;color:var(--text-muted)}
+.kofi-point strong{display:block;color:#fff;margin-bottom:4px;font-size:.92rem}
+
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:44px}
+.step-card{position:relative;background:linear-gradient(145deg,rgba(22,22,22,.97),rgba(11,11,11,.98));border:1px solid #292929;border-radius:13px;padding:22px;transition:border-color .25s,transform .25s}
+.step-card:hover{border-color:rgba(255,60,60,.55);transform:translateY(-3px)}
+.step-badge{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:rgba(237,37,37,.16);border:1px solid var(--border-strong);color:var(--red-bright);font-family:var(--font-mono);font-size:.92rem;font-weight:800;margin-bottom:12px}
+.step-card h3{font-size:1rem;font-weight:800;text-transform:uppercase;margin-bottom:7px}
+.step-card p{color:var(--text-muted);font-size:.88rem}
+
 .install-hero{position:relative;text-align:center;max-width:780px;margin:0 auto 48px;padding:48px 34px;background:linear-gradient(145deg,rgba(26,10,10,.96),rgba(12,12,12,.98));border:1px solid var(--border-strong);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .install-hero::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:140px;height:3px;background:var(--red);box-shadow:0 0 18px rgba(255,40,40,.75)}
 .install-hero .hero-logo{margin:0 auto 20px}
@@ -114,15 +153,16 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
 .footer-links{display:flex;flex-wrap:wrap;gap:16px}
 .footer-links button{background:none;border:none;color:var(--text-muted);font-family:inherit;font-size:.82rem;cursor:pointer}
 .footer-links button:hover{color:var(--red-bright)}
+@media(max-width:980px){.nav-links{gap:2px}.nav-btn{padding:8px 9px;font-size:.8rem}}
 @media(max-width:860px){.legal-layout{grid-template-columns:1fr}.toc{position:static}}
-@media(max-width:720px){
+@media(max-width:780px){
  .nav-inner{height:66px;padding:0 18px}.hamburger{display:block}
- .nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:rgba(8,8,8,.98);border-bottom:1px solid var(--border);flex-direction:column;padding:14px 18px 19px;align-items:stretch}
- .nav-links.open{display:flex}.nav-btn{text-align:left}.container{padding:0 18px}
+ .nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:rgba(8,8,8,.98);border-bottom:1px solid var(--border);flex-direction:column;padding:14px 18px 19px;align-items:stretch;gap:6px}
+ .nav-links.open{display:flex}.nav-btn{text-align:left;padding:10px 13px;font-size:.88rem}.container{padding:0 18px}
  .view{padding:34px 0 62px}.hero{padding:48px 0 55px}.hero::before{inset:12px -8px 0}
  h1{font-size:clamp(2.55rem,13vw,4rem)}.hero p{font-size:.96rem}
- .install-hero{padding:34px 20px}.btn-lg{width:100%}
- .section-header{text-align:left}.grid-3{grid-template-columns:1fr}.cmd-grid{grid-template-columns:1fr}
+ .install-hero,.tier-card,.kofi-banner{padding:26px 20px}.btn-lg{width:100%}
+ .section-header{text-align:left}.grid-3,.pricing-grid,.steps-grid{grid-template-columns:1fr}.cmd-grid{grid-template-columns:1fr}
  .legal-doc{padding:22px}.legal-doc h1{font-size:1.65rem}.footer-inner{padding:0 18px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -151,6 +191,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
       <nav class="nav-links" id="navLinks">
         <button class="nav-btn active" data-view="home" onclick="showView('home')">Home</button>
         <button class="nav-btn" data-view="add" onclick="showView('add')">Add Bot</button>
+        <button class="nav-btn" data-view="premium" onclick="showView('premium')">Premium</button>
         <button class="nav-btn" data-view="commands" onclick="showView('commands')">Commands</button>
         <button class="nav-btn" data-view="terms" onclick="showView('terms')">Terms of Service</button>
         <button class="nav-btn" data-view="privacy" onclick="showView('privacy')">Privacy Policy</button>
@@ -180,6 +221,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
 
         <div class="hero-actions">
           <a class="btn btn-primary" id="heroInviteLink" href="https://discord.com/oauth2/authorize?client_id=1583323355799625820" target="_blank" rel="noopener noreferrer">Add Sentinel to Discord</a>
+          <button class="btn btn-secondary" onclick="showView('premium')">Premium Membership</button>
           <button class="btn btn-secondary" onclick="showView('commands')">Browse Commands</button>
           <a class="btn btn-secondary" id="heroSupportLink" href="https://discord.gg/gHG79x7hh" target="_blank" rel="noopener noreferrer">Join Support Server</a>
         </div>
@@ -280,6 +322,158 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
       </div>
     </section>
 
+    <!-- PREMIUM MEMBERSHIP VIEW -->
+    <section id="view-premium" class="view">
+      <div class="section-header">
+        <h2>Premium Membership</h2>
+        <p>Unlock server-wide Sentinel membership tiers through official Ko-fi checkout and webhook-backed verification.</p>
+      </div>
+
+      <!-- Membership Tiers -->
+      <div class="pricing-grid">
+        <article class="tier-card">
+          <span class="tier-badge">Tier 01 • Server-Wide</span>
+          <h3 class="tier-name">SENTINEL PREMIUM</h3>
+          <div class="tier-price">
+            <span class="tier-amount">$4.99</span>
+            <span class="tier-period">CAD / month</span>
+          </div>
+          <p class="tier-desc">Server-wide Premium access designed for communities upgrading moderation and membership controls.</p>
+          <ul class="tier-features">
+            <li>Access to Sentinel Premium commands and features.</li>
+            <li>Server-wide Premium access: when one member purchases Premium for a server, the benefits are intended for the entire server.</li>
+            <li>Priority support.</li>
+          </ul>
+          <div class="cmd-pills" aria-label="Premium membership commands">
+            <span class="cmd-pill">/premium</span>
+            <span class="cmd-pill">/premium_status</span>
+            <span class="cmd-pill">/premium_features</span>
+            <span class="cmd-pill">/premium_buy</span>
+          </div>
+          <a class="btn btn-secondary btn-lg tier-cta kofi-checkout-link" href="https://ko-fi.com/sentinal/tiers" target="_blank" rel="noopener noreferrer">GET PREMIUM</a>
+        </article>
+
+        <article class="tier-card ultimate">
+          <span class="tier-badge">Tier 02 • Maximum Protection</span>
+          <h3 class="tier-name">SENTINEL ULTIMATE</h3>
+          <div class="tier-price">
+            <span class="tier-amount">$9.99</span>
+            <span class="tier-period">CAD / month</span>
+          </div>
+          <p class="tier-desc">Highest-tier membership with everything in Premium plus custom prefix control and priority requests.</p>
+          <ul class="tier-features">
+            <li>Everything included in Premium.</li>
+            <li>Custom Discord command prefix using <code>/setprefix</code>.</li>
+            <li>Exclusive Ultimate features.</li>
+            <li>Priority feature requests.</li>
+            <li>Server-wide Ultimate access for the server.</li>
+          </ul>
+          <div class="cmd-pills" aria-label="Ultimate membership commands">
+            <span class="cmd-pill">/setprefix</span>
+            <span class="cmd-pill">/premium</span>
+            <span class="cmd-pill">/premium_status</span>
+            <span class="cmd-pill">/premium_features</span>
+          </div>
+          <a class="btn btn-primary btn-lg tier-cta kofi-checkout-link" href="https://ko-fi.com/sentinal/tiers" target="_blank" rel="noopener noreferrer">GET ULTIMATE</a>
+        </article>
+      </div>
+
+      <!-- Secure Checkout Powered by Ko-fi -->
+      <div class="kofi-banner">
+        <div class="kofi-banner-top">
+          <h3><span>💳</span> SECURE CHECKOUT POWERED BY KO-FI</h3>
+          <a class="btn btn-secondary kofi-checkout-link" href="https://ko-fi.com/sentinal/tiers" target="_blank" rel="noopener noreferrer">Open Official Ko-fi Tiers</a>
+        </div>
+        <p style="color:var(--text-muted);font-size:.94rem;">
+          Sentinel does not collect or store credit card information on its website. When you click <strong>GET PREMIUM</strong> or <strong>GET ULTIMATE</strong>, you are redirected to Ko-fi's official website to complete checkout. Payment processing happens through Ko-fi's checkout, and payment verification is handled through Sentinel's Ko-fi webhook integration.
+        </p>
+        <div class="kofi-grid">
+          <div class="kofi-point">
+            <strong>No On-Site Card Entry</strong>
+            Customers should complete their purchase on Ko-fi's official website. Sentinel never asks for payment details on this site.
+          </div>
+          <div class="kofi-point">
+            <strong>Webhook Verification</strong>
+            Membership verification is coordinated through Sentinel's Ko-fi webhook integration rather than manual self-reporting alone.
+          </div>
+          <div class="kofi-point">
+            <strong>Transparent Billing Scope</strong>
+            Sentinel does not process card charges directly, and no unverified automatic renewal, cancellation, or expiration billing promises are made here.
+          </div>
+        </div>
+      </div>
+
+      <!-- How to Activate Your Membership -->
+      <div class="section-header">
+        <h2>How to Activate Your Membership</h2>
+        <p>Follow these six steps after completing your Ko-fi purchase. Each transaction ID can only be claimed once, and membership only activates after payment verification succeeds.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-badge">1</div>
+          <h3>Choose Your Tier</h3>
+          <p>Choose between <strong>Sentinel Premium</strong> ($4.99 CAD / month) or <strong>Sentinel Ultimate</strong> ($9.99 CAD / month).</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">2</div>
+          <h3>Checkout on Ko-fi</h3>
+          <p>Click the membership button and complete checkout on Ko-fi's official page.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">3</div>
+          <h3>Copy Transaction ID</h3>
+          <p>Copy your Ko-fi receipt's Transaction ID once payment completes.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">4</div>
+          <h3>Run /claim_kofi</h3>
+          <p>In your Discord server, have a server administrator run <code>/claim_kofi</code>.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">5</div>
+          <h3>Submit Tier &amp; ID</h3>
+          <p>Select the purchased tier and provide the Transaction ID from your Ko-fi receipt.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">6</div>
+          <h3>Verified Activation</h3>
+          <p>Sentinel verifies the payment before activating the membership. Each transaction ID can only be claimed once.</p>
+        </div>
+      </div>
+
+      <!-- Security and Trust Section -->
+      <div class="section-header">
+        <h2>Security &amp; Trust</h2>
+        <p>How Sentinel protects buyers during external checkout and server-side membership verification.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🔐</div>
+          <h3>External Ko-fi Checkout</h3>
+          <p>Checkout is completed externally on Ko-fi. Sentinel's website never asks for payment card details or hosts a simulated payment form.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📡</div>
+          <h3>Webhook-Backed Verification</h3>
+          <p>Sentinel uses webhook-backed payment verification, and payment verification must succeed before membership activation.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>Duplicate Claim Prevention</h3>
+          <p>Transaction IDs are checked to prevent duplicate claims so each verified receipt can only be redeemed once.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- COMMANDS VIEW -->
     <section id="view-commands" class="view">
       <div class="section-header">
@@ -326,6 +520,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
             <li>Server management utilities</li>
             <li>Community features</li>
             <li>Logging and moderation records</li>
+            <li>Optional Premium and Ultimate membership features verified via Ko-fi</li>
             <li>Other available bot commands</li>
           </ul>
           <p>Features may change, be added, or be removed at any time.</p>
@@ -337,6 +532,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
             <li>Attempt to disrupt or damage the Bot.</li>
             <li>Use Sentinel to harass or target others.</li>
             <li>Attempt to bypass security features.</li>
+            <li>Submit fraudulent, reused, or unauthorized transaction IDs.</li>
             <li>Use Sentinel for illegal activities.</li>
           </ul>
 
@@ -391,6 +587,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
             <li>Moderation records, including warnings and timeouts</li>
             <li>Command usage information</li>
             <li>Server configuration and settings</li>
+            <li>Membership verification metadata such as claimed Ko-fi transaction IDs and tier status</li>
           </ul>
 
           <h3 id="priv-2">2. How Information Is Used</h3>
@@ -400,6 +597,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
             <li>Detect spam and suspicious activity.</li>
             <li>Maintain warning and moderation histories.</li>
             <li>Operate community features such as XP and leaderboards.</li>
+            <li>Verify Ko-fi membership claims and prevent duplicate redemptions.</li>
             <li>Troubleshoot errors and improve reliability.</li>
           </ul>
 
@@ -408,11 +606,11 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
 
           <h3 id="priv-4">4. Data Storage and Security</h3>
           <p>We aim to protect stored information using reasonable security measures. However, no online service can guarantee complete security.</p>
-          <p>Sentinel stores server data including warnings, counters, settings, tickets, birthdays, economy balances, anonymous feedback, giveaways, reaction roles, scheduled announcements, and deleted-message snipes solely to operate enabled bot features.</p>
+          <p>Sentinel stores server data including warnings, counters, settings, tickets, birthdays, economy balances, anonymous feedback, giveaways, reaction roles, scheduled announcements, and deleted-message snipes solely to operate enabled bot features. Credit card numbers and payment card details are never collected or stored by Sentinel.</p>
 
           <h3 id="priv-5">5. Data Sharing</h3>
           <p>We do not sell personal information.</p>
-          <p>Information may be processed through Discord and infrastructure providers required to operate Sentinel. We do not intentionally disclose stored information to unrelated third parties.</p>
+          <p>Payments are handled externally through Ko-fi. Information may be processed through Discord, Ko-fi webhook verification, and infrastructure providers required to operate Sentinel. We do not intentionally disclose stored information to unrelated third parties.</p>
 
           <h3 id="priv-6">6. Data Retention and Deletion</h3>
           <p>Information is retained only as long as necessary for the relevant features and operational purposes.</p>
@@ -434,7 +632,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
     <section id="view-support" class="view">
       <div class="section-header">
         <h2>Support &amp; Setup</h2>
-        <p>Need help configuring Sentinel, reporting a bug, or requesting data deletion? Reach out in our official Discord server.</p>
+        <p>Need help configuring Sentinel, claiming a Ko-fi membership, reporting a bug, or requesting data deletion? Reach out in our official Discord server.</p>
       </div>
 
       <div class="support-grid">
@@ -471,6 +669,7 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
       <div class="footer-links">
         <button onclick="showView('home')">Home</button>
         <button onclick="showView('add')">Add Bot</button>
+        <button onclick="showView('premium')">Premium</button>
         <button onclick="showView('commands')">Commands</button>
         <button onclick="showView('terms')">Terms of Service</button>
         <button onclick="showView('privacy')">Privacy Policy</button>
@@ -482,7 +681,8 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
   <script>
     const CONFIG = {
       botInviteUrl: "https://discord.com/oauth2/authorize?client_id=1583323355799625820",
-      supportServerUrl: "https://discord.gg/gHG79x7hh"
+      supportServerUrl: "https://discord.gg/gHG79x7hh",
+      kofiTiersUrl: "https://ko-fi.com/sentinal/tiers"
     };
 
     const COMMANDS = [
@@ -646,12 +846,15 @@ footer{border-top:1px solid #292929;padding:27px 0;margin-top:40px;background:rg
     document.getElementById("addPageSupportLink").href = CONFIG.supportServerUrl;
     document.getElementById("supportCardLink").href = CONFIG.supportServerUrl;
     document.getElementById("inviteUrlText").textContent = CONFIG.supportServerUrl;
+    document.querySelectorAll(".kofi-checkout-link").forEach(link => {
+      link.href = CONFIG.kofiTiersUrl;
+    });
 
     renderFilters();
     renderCommands();
 
     const initialHash = window.location.hash.replace("#", "");
-    if (["home", "add", "commands", "terms", "privacy", "support"].includes(initialHash)) {
+    if (["home", "add", "premium", "commands", "terms", "privacy", "support"].includes(initialHash)) {
       showView(initialHash);
     }
   </script>
